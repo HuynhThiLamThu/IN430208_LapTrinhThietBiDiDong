@@ -1,56 +1,38 @@
-# Welcome to your Expo app 👋
+# Coffee Finder
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Ứng dụng tìm quán cà phê gần vị trí hiện tại, được xây dựng bằng React Native, Expo và TypeScript.
 
-## Get started
+## Tính năng
 
-1. Install dependencies
+- Xác định vị trí và tên khu vực hiện tại.
+- Tìm quán cà phê trong bán kính 3 km qua dữ liệu OpenStreetMap.
+- Hiển thị địa chỉ, khoảng cách và giờ mở cửa khi có dữ liệu.
+- Tìm kiếm, lọc và đánh dấu quán yêu thích.
+- Làm mới danh sách quán.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Cài đặt và chạy
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Quét mã QR bằng ứng dụng tương thích với dự án hoặc mở trên trình giả lập. Cấp quyền vị trí và bật dịch vụ định vị để tìm quán gần bạn. Ứng dụng cần kết nối Internet để lấy dữ liệu quán.
 
-### Other setup steps
+## Cấu trúc thư mục
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- `src/app/` chứa các màn hình và bố cục điều hướng.
+- `src/components/` chứa các thành phần giao diện.
+- `src/services/` chứa phần lấy dữ liệu quán.
+- `src/types/` chứa định nghĩa kiểu dữ liệu.
+- `src/utils/` chứa hàm tính khoảng cách.
+- `assets/` chứa hình ảnh và biểu tượng.
 
-## Learn more
+## Kiểm tra
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npx expo lint
+npx tsc --noEmit
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Dữ liệu quán được cung cấp bởi OpenStreetMap thông qua Overpass API.
